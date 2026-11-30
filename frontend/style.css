@@ -1536,3 +1536,19 @@ body {
 .topbar {
     background: #DCE6F5 !important;
 }
+
+.logout-btn {
+    width: 100%;
+    padding: 11px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #635BDF;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #5148c9;
+}

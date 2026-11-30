@@ -1,15 +1,17 @@
 
 import os
+from api.auth_routes import router as auth_router
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends
+from api.auth_routes import get_current_user
 from fastapi.middleware.cors import CORSMiddleware
 
 from api.model import predict_review
 from api.schemas import ReviewRequest, PredictionResponse
 from api.bulk import router as bulk_router
 from api.database import SessionLocal, engine, Base
-from api.models import Review
+from api.models import Review , User
 
 
 # Database initialization
@@ -29,6 +31,7 @@ app = FastAPI(
 
 # Include Bulk Prediction Router
 app.include_router(bulk_router)
+app.include_router(auth_router)
 
 
 # Frontend CORS configuration
@@ -82,7 +85,10 @@ def health_check():
 
 # Single Review Prediction
 @app.post("/predict", response_model=PredictionResponse)
-def predict(request: ReviewRequest):
+def predict(
+    request: ReviewRequest,
+    current_user: User = Depends(get_current_user)
+):
 
     # Predict review using ML model
     result = predict_review(request.review)

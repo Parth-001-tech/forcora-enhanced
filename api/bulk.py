@@ -2,7 +2,9 @@
 import csv
 import io
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile, Depends
+from api.auth_routes import get_current_user
+from api.models import User
 from fastapi.responses import StreamingResponse
 
 from api.model import model, LABELS
@@ -18,7 +20,8 @@ MAX_ROWS = 10000
 @router.post("/predict/bulk")
 async def predict_bulk(
     file: UploadFile = File(...),
-    review_column: str = Form(...)
+    review_column: str = Form(...),
+    current_user: User = Depends(get_current_user)
 ):
     # Check file extension
     if not file.filename or not file.filename.lower().endswith(".csv"):

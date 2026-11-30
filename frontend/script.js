@@ -3,7 +3,22 @@
 // FORCORA - JAVASCRIPT
 // ==========================================
 
-const API_URL = "http://127.0.0.1:8000";
+
+
+
+function getAuthHeaders() {
+    const token = sessionStorage.getItem("access_token");
+
+    if (!token) {
+        window.location.href = "login.html";
+        return null;
+    }
+
+    return {
+        "Authorization": `Bearer ${token}`
+    };
+}
+
 
 
 const STORAGE_KEY = "forcora_added_reviews";
@@ -418,12 +433,18 @@ async function submitReview() {
   error.textContent = "";
 
   try {
-    const response = await fetch(`${API_URL}/predict`, {
-      method: "POST",
-      headers: {
+    const authHeaders = getAuthHeaders();
+
+if (!authHeaders) return;
+
+const response = await fetch(`${API_URL}/predict`, {
+    method: "POST",
+    headers: {
+        ...authHeaders,
         "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ review })
+    },
+    body: JSON.stringify({ review })
+
     });
 
     if (!response.ok) {
@@ -799,13 +820,18 @@ async function uploadCSV() {
   formData.append("review_column", "Review");
 
   try {
-    const response = await fetch(
-      `${API_URL}/predict/bulk`,
-      {
+    const authHeaders = getAuthHeaders();
+
+if (!authHeaders) return;
+
+const response = await fetch(
+    `${API_URL}/predict/bulk`,
+    {
         method: "POST",
+        headers: authHeaders,
         body: formData
-      }
-    );
+    }
+);
 
     if (!response.ok) {
       let message = "CSV processing failed.";
