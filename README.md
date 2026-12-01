@@ -3,13 +3,14 @@
 
 **An NLP-powered customer feedback classification system for privacy-related social media application reviews.**
 
-[![Live Application](https://img.shields.io/badge/Live%20Application-Cloudflare%20Pages-blue)](https://forcora.pages.dev)
-[![Backend API](https://img.shields.io/badge/API-Render-green)](https://forcora-api.onrender.com/docs)
+[![Live Application](https://img.shields.io/badge/Live%20Application-Cloudflare%20Pages-blue)](https://forcora-enhanced.pages.dev)
+[![Backend API](https://img.shields.io/badge/API-Render-green)](https://forcora-api-k5nf.onrender.com/docs)
 [![Database](https://img.shields.io/badge/Database-Neon%20PostgreSQL-00E599)](https://neon.tech)
 
-**Live application:** https://forcora.pages.dev  
-**API documentation:** https://forcora-api.onrender.com/docs  
-**GitHub repository:** https://github.com/Vedid11/forcora
+**Live application:** https://forcora-enhanced.pages.dev  
+**API documentation:** https://forcora-api-k5nf.onrender.com/docs  
+**Backend health:** https://forcora-api-k5nf.onrender.com/health  
+**GitHub repository:** https://github.com/Parth-001-tech/forcora-enhanced
 
 ---
 
@@ -209,26 +210,26 @@ DistilBERT remains a separate experimental model and is not currently connected 
 FORCORA follows a frontend–backend–database architecture.
 
 ```text
-                 USER
-                  |
-                  v
-          CLOUDFLARE PAGES
-            Web Frontend
-                  |
-                  v
-             FASTAPI API
-               (Render)
-                  |
-                  v
-          RANDOM FOREST MODEL
-          TF-IDF + Classifier
-                  |
-                  v
-          CLASSIFICATION RESULT
-                  |
-                  v
-          NEON POSTGRESQL
-          Review Record Storage
+             USER
+              |
+              v
+       CLOUDFLARE PAGES
+         Web Frontend
+              |
+              v
+          FASTAPI API
+            (Render)
+              |
+              v
+       RANDOM FOREST MODEL
+       TF-IDF + Classifier
+              |
+              v
+       CLASSIFICATION RESULT
+              |
+              v
+       NEON POSTGRESQL
+       Review Record Storage
 ```
 
 ### Application workflow
@@ -300,20 +301,20 @@ The Random Forest class scores are based on tree vote proportions and should not
 
 ## 11. Deployment
 
-The application is deployed using three services.
+The application is independently deployed using three services.
 
 | Component | Platform | Deployment |
 |---|---|---|
-| Frontend | Cloudflare Pages | https://forcora.pages.dev |
-| Backend API | Render | https://forcora-api.onrender.com |
+| Frontend | Cloudflare Pages | https://forcora-enhanced.pages.dev |
+| Backend API | Render | https://forcora-api-k5nf.onrender.com |
 | Database | Neon PostgreSQL | Hosted PostgreSQL |
 
 ### Live Links
 
-- **Application:** https://forcora.pages.dev
-- **API documentation:** https://forcora-api.onrender.com/docs
-- **Backend health endpoint:** https://forcora-api.onrender.com/health
-- **Source code:** https://github.com/Vedid11/forcora
+- **Live Application:** https://forcora-enhanced.pages.dev
+- **API Documentation:** https://forcora-api-k5nf.onrender.com/docs
+- **Backend Health Endpoint:** https://forcora-api-k5nf.onrender.com/health
+- **Personal GitHub Repository:** https://github.com/Parth-001-tech/forcora-enhanced
 
 The backend uses environment variables for database configuration and frontend CORS origins. Database credentials are not stored in the repository.
 
@@ -332,7 +333,7 @@ The FastAPI application exposes the following main endpoints:
 
 Interactive API documentation is available at:
 
-https://forcora-api.onrender.com/docs
+https://forcora-api-k5nf.onrender.com/docs
 
 ### Example single-review request
 
@@ -422,8 +423,8 @@ forcora/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/Vedid11/forcora.git
-cd forcora
+git clone https://github.com/Parth-001-tech/forcora-enhanced.git
+cd forcora-enhanced
 git lfs pull
 ```
 
