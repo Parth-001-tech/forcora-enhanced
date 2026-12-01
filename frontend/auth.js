@@ -7,6 +7,57 @@ const signupForm = document.getElementById("signupForm");
 const showSignup = document.getElementById("showSignup");
 const showLogin = document.getElementById("showLogin");
 
+// Wait helper
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+// Wake up backend and wait until it is ready
+async function waitForServer() {
+    const maxWaitTime = 120000; // 2 minutes
+    const startTime = Date.now();
+
+    while (Date.now() - startTime < maxWaitTime) {
+        try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
+
+            const response = await fetch(`${API_URL}/health`, {
+                method: "GET",
+                signal: controller.signal
+            });
+
+            clearTimeout(timeout);
+
+            if (response.ok) {
+                return true;
+            }
+        } catch (error) {
+            console.log("Waiting for backend to wake up...");
+        }
+
+        await sleep(2000);
+    }
+
+    throw new Error("Server is taking too long to respond.");
+}
+
+// Submit button loading state
+function setLoading(form, loading, message = "Please wait...") {
+    const button = form.querySelector('button[type="submit"]');
+
+    if (!button) return;
+
+    if (loading) {
+        button.dataset.originalText = button.textContent;
+        button.disabled = true;
+        button.textContent = message;
+    } else {
+        button.disabled = false;
+        button.textContent = button.dataset.originalText || "Submit";
+    }
+}
+
 // Show Signup Form
 showSignup.addEventListener("click", function (event) {
     event.preventDefault();
@@ -37,7 +88,13 @@ signupForm.addEventListener("submit", async function (event) {
         return;
     }
 
+    setLoading(signupForm, true, "Waking up server...");
+
     try {
+        await waitForServer();
+
+        setLoading(signupForm, true, "Creating account...");
+
         const response = await fetch(`${API_URL}/auth/signup`, {
             method: "POST",
             headers: {
@@ -66,8 +123,10 @@ signupForm.addEventListener("submit", async function (event) {
         document.getElementById("loginEmail").value = email;
 
     } catch (error) {
-        alert("Unable to connect to server. Please try again.");
+        alert(error.message || "Unable to connect to server. Please try again.");
         console.error(error);
+    } finally {
+        setLoading(signupForm, false);
     }
 });
 
@@ -78,7 +137,13 @@ loginForm.addEventListener("submit", async function (event) {
     const email = document.getElementById("loginEmail").value.trim();
     const password = document.getElementById("loginPassword").value;
 
+    setLoading(loginForm, true, "Waking up server...");
+
     try {
+        await waitForServer();
+
+        setLoading(loginForm, true, "Logging in...");
+
         const response = await fetch(`${API_URL}/auth/login`, {
             method: "POST",
             headers: {
@@ -104,7 +169,9 @@ loginForm.addEventListener("submit", async function (event) {
         window.location.href = "index.html";
 
     } catch (error) {
-        alert("Unable to connect to server. Please try again.");
+        alert(error.message || "Unable to connect to server. Please try again.");
         console.error(error);
+    } finally {
+        setLoading(loginForm, false);
     }
 });
