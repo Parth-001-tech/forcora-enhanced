@@ -175,3 +175,5 @@ widgetsnbextension==4.0.15
 wrapt==2.1.1
 xgboost==3.2.0
 python-multipart==0.0.34
+SQLAlchemy==2.1.9
+pg8000==1.31.6
